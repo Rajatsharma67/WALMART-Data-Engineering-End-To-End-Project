@@ -6,7 +6,6 @@ An enterprise-grade, end-to-end Data Engineering pipeline built to ingest, proce
 
 The project follows a standard Medallion / Modern Data Warehouse Architecture:
 
-Plaintext
 [ Raw Data Sources / Kaggle ] 
          │
          ▼
