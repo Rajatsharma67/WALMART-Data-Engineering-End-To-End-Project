@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Retail data engineering project logo" width="120" />
+  <img src="logo.svg" alt="Retail data engineering project logo" width="120" />
 </p>
 
 <h1 align="center">Walmart Data Engineering</h1>
@@ -26,7 +26,7 @@ This project explores an end-to-end data engineering workflow inspired by Walmar
 ## Architecture
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Architecture from raw retail datasets through Bronze cloud landing, Silver warehouse staging and Gold dbt models to BI and SQL reporting" width="100%" />
+  <img src="architecture.svg" alt="Architecture from raw retail datasets through Bronze cloud landing, Silver warehouse staging and Gold dbt models to BI and SQL reporting" width="100%" />
 </p>
 
 | Layer | Responsibility |
@@ -92,7 +92,7 @@ Review the grain and aggregation rules before summing non-additive measures such
 ├── sql/                  # Setup, loading and validation SQL
 ├── notebooks/            # Exploratory analysis
 ├── scripts/              # Python ingestion and ETL
-├── assets/               # README visuals
+├──                # README visuals
 ├── .gitignore
 └── README.md
 ```

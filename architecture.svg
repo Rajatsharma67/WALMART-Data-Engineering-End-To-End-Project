@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+<title id="title">Retail data engineering architecture</title>
+<desc id="desc">Raw retail datasets land in cloud storage, move to warehouse staging, then dbt dimensional models, and finally business intelligence.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102C61"/><stop offset="1" stop-color="#08172F"/></linearGradient>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#FFBF19"/></marker>
+</defs>
+<rect width="1120" height="420" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="49" fill="#FFBF19" font-size="13" font-weight="700" letter-spacing="3">DATA PLATFORM</text>
+<text x="36" y="83" fill="#FFFFFF" font-size="27" font-weight="700">End-to-end architecture</text>
+<text x="36" y="108" fill="#B9CBE5" font-size="15">Retail data journey · ingestion to analytics</text>
+<g stroke="#FFBF19" stroke-width="2.5" marker-end="url(#arrow)">
+<path d="M217 235h33"/><path d="M441 235h33"/><path d="M665 235h33"/><path d="M889 235h33"/>
+</g>
+<g fill="#173765" stroke="#385783" stroke-width="1.5">
+<rect x="28" y="144" width="187" height="192" rx="14"/><rect x="252" y="144" width="187" height="192" rx="14"/><rect x="476" y="144" width="187" height="192" rx="14"/><rect x="700" y="144" width="187" height="192" rx="14"/><rect x="924" y="144" width="168" height="192" rx="14"/>
+</g>
+<g fill="#FFBF19" font-size="11" font-weight="700" letter-spacing="1.3">
+<text x="43" y="169">01 · SOURCE</text><text x="267" y="169">02 · BRONZE</text><text x="491" y="169">03 · SILVER</text><text x="715" y="169">04 · GOLD</text><text x="939" y="169">05 · CONSUME</text>
+</g>
+<g fill="none" stroke="#A6D8FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M46 190h25l9 9v29H46z M71 190v10h9 M53 208h19 M53 215h19"/>
+<path d="M270 220h37a10 10 0 0 0 0-20 15 15 0 0 0-28-2 11 11 0 0 0-9 22z"/>
+<ellipse cx="508" cy="195" rx="17" ry="6"/><path d="M491 195v25c0 8 34 8 34 0v-25 M491 207c0 8 34 8 34 0"/>
+<path d="M718 194l17-8 17 8-17 8z M718 204l17 8 17-8 M718 214l17 8 17-8"/>
+<path d="M943 190v35h36 M950 217v-9h6v9 M961 217v-17h6v17 M972 217v-25h6v25"/>
+</g>
+<g fill="#FFFFFF" font-size="18" font-weight="700">
+<text x="43" y="258">Raw datasets</text><text x="267" y="258">Cloud landing</text><text x="491" y="258">Warehouse</text><text x="715" y="258">dbt models</text><text x="939" y="258">BI &amp; SQL</text>
+</g>
+<g fill="#C2D3EA" font-size="14">
+<text x="43" y="282">Retail CSV files</text><text x="43" y="302">Sales · stores · econ</text>
+<text x="267" y="282">AWS S3 / local</text><text x="267" y="302">Raw storage</text>
+<text x="491" y="282">Snowflake /</text><text x="491" y="302">PostgreSQL</text>
+<text x="715" y="282">Facts &amp; dimensions</text><text x="715" y="302">Analytics marts</text>
+<text x="939" y="282">Dashboards</text><text x="939" y="302">Reports</text>
+</g>
+<text x="36" y="382" fill="#B9CBE5" font-size="14">Conceptual medallion flow · warehouse and storage depend on environment</text>
+</g></svg>
