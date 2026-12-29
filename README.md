@@ -1,110 +1,173 @@
-🛒 Walmart Data Engineering End-to-End Project
+<p align="center">
+  <img src="assets/logo.svg" alt="Retail data engineering project logo" width="120" />
+</p>
 
-An enterprise-grade, end-to-end Data Engineering pipeline built to ingest, process, model, and analyze retail sales and operational data inspired by Walmart's business scenarios. This project implements modern data stack (MDS) practices, featuring robust data extraction, cloud storage staging, modular SQL transformations, and dimensional data modeling.
+<h1 align="center">Walmart Data Engineering</h1>
+<p align="center"><strong>End-to-end retail analytics pipeline</strong></p>
+<p align="center">From raw retail datasets to dimensional models and business-ready insights.</p>
 
-🏗️ Architecture & Data Flow
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/AWS%20S3-232F3E?style=for-the-badge&logo=amazons3&logoColor=white" alt="AWS S3" />
+  <img src="https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowflake" />
+  <img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white" alt="dbt" />
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL" />
+</p>
+<p align="center">
+  <a href="#overview">Overview</a> · <a href="#architecture">Architecture</a> · <a href="#tech-stack">Tech stack</a> · <a href="#data-model">Data model</a> · <a href="#getting-started">Getting started</a> · <a href="#business-use-cases">Use cases</a>
+</p>
 
-The project follows a standard Medallion / Modern Data Warehouse Architecture:
+---
 
-[ Raw Data Sources / Kaggle ] 
-         │
-         ▼
-    [ AWS S3 / Cloud Storage ] (Bronze Layer / Raw Landing)
-         │
-         ▼
-  [ Snowflake / Database ] (Silver Layer / Staging & Cleaning)
-         │
-         ▼
-     [ dbt (Data Build Tool) ] (Gold Layer / Dimensional Fact & Mart Models)
-         │
-         ▼
-[ BI & Analytics / Tableau / Power BI / SQL Reports ]
+## Overview
 
-Ingestion / Bronze Layer: Raw datasets (sales, store information, markdown data, and macroeconomic factors like CPI and fuel prices) are loaded into cloud storage.
+This project explores an end-to-end data engineering workflow inspired by Walmart retail operations. It covers ingestion, cloud staging, SQL transformations, dimensional modeling, and analytical reporting using a medallion-style architecture.
 
-Staging / Silver Layer: Data is loaded into the data warehouse where initial data-type casting, null handling, and schema enforcement occur.
+## Architecture
 
-Modeling / Gold Layer: Using dbt, data is transformed into a dimensional model (Star Schema comprising Fact and Dimension tables) ready for consumption.
+<p align="center">
+  <img src="assets/architecture.svg" alt="Architecture from raw retail datasets through Bronze cloud landing, Silver warehouse staging and Gold dbt models to BI and SQL reporting" width="100%" />
+</p>
 
-🚀 Tech Stack
+| Layer | Responsibility |
+| :--- | :--- |
+| **Source** | Collect weekly sales, store information, markdowns and economic indicators. |
+| **Bronze** | Land raw datasets in AWS S3 or local storage. |
+| **Silver** | Stage warehouse tables, enforce types and handle missing values. |
+| **Gold** | Use dbt to build facts, dimensions and analytical marts. |
+| **Consumption** | Explore modeled data through SQL and BI reports. |
 
-Programming Language: Python (Pandas, SQLAlchemy, Boto3)
+<details>
+<summary>View the pipeline as Mermaid</summary>
 
-Cloud Storage & Services: AWS S3 (or local equivalent depending on setup)
+```mermaid
+flowchart LR
+    A["Raw retail datasets"] --> B["Bronze · S3 / local storage"]
+    B --> C["Silver · Warehouse staging"]
+    C --> D["Gold · dbt dimensional models"]
+    D --> E["BI & SQL analytics"]
+    classDef source fill:#e4efff,stroke:#3973bf,color:#102c61
+    classDef bronze fill:#f3dfd0,stroke:#ad713d,color:#49301c
+    classDef silver fill:#e5e9ef,stroke:#72839b,color:#243248
+    classDef gold fill:#fff0b8,stroke:#bd8d12,color:#4d3500
+    class A,E source
+    class B bronze
+    class C silver
+    class D gold
+```
 
-Data Warehouse: Snowflake / PostgreSQL
+</details>
 
-Transformation & Modeling: dbt (Data Build Tool)
+## Tech stack
 
-Orchestration: Python Scripts / Airflow (optional/configurable)
+| Area | Tools |
+| :--- | :--- |
+| Language & processing | Python, Pandas, SQLAlchemy |
+| Cloud storage | AWS S3 or local storage |
+| Warehouse | Snowflake / PostgreSQL |
+| Transformation | dbt, SQL |
+| Cloud access | Boto3 |
+| Orchestration | Python scripts; Airflow optional |
+| Analytics | Tableau, Power BI, SQL |
 
-📁 Repository Structure
+## Data model
 
-├── data/                 # Raw or sample CSV data files
-├── dbt/                  # dbt project directory (models, macros, snapshots, schema.yml)
-│   ├── models/           # Staging and Mart transformations (Fact & Dims)
-│   └── dbt_project.yml   # dbt configurations
-├── sql/                  # Raw SQL scripts for database setup, COPY INTO commands, and validation
-├── notebooks/            # Jupyter notebooks for exploratory data analysis (EDA)
-├── scripts/              # Python automation scripts for ETL execution
+The warehouse follows a Kimball-style star schema.
+
+| Model | Purpose |
+| :--- | :--- |
+| `dim_date` | Calendar attributes and holiday indicators |
+| `dim_store` | Store metadata and attributes |
+| `fct_weekly_sales` | Weekly sales and associated promotional and economic measures |
+
+Review the grain and aggregation rules before summing non-additive measures such as CPI and fuel prices.
+
+## Repository structure
+
+```text
+├── data/                 # Raw or sample CSV files
+├── dbt/                  # dbt project
+│   ├── models/           # Staging and mart models
+│   └── dbt_project.yml    # dbt configuration
+├── sql/                  # Setup, loading and validation SQL
+├── notebooks/            # Exploratory analysis
+├── scripts/              # Python ingestion and ETL
+├── assets/               # README visuals
 ├── .gitignore
 └── README.md
+```
 
-📊 Data Modeling (Dimensional Design)
+## Getting started
 
-The data warehouse employs a Kimball Dimensional Modeling approach:
+### 1. Clone the repository
 
-dim_date: Date dimension capturing year, quarter, month, day, and holiday indicators.
-
-dim_store: Store metadata tracking store type, department ID, and store dimensions/sizes.
-
-fct_weekly_sales: Core fact table holding numeric and additive metrics such as weekly sales, fuel prices, Consumer Price Index (CPI), and markdown data.
-
-🛠️ Getting Started & Installation
-
-1. Clone the Repository
-
-Bash
+```bash
 git clone https://github.com/Rajatsharma67/WALMART-Data-Engineering-End-To-End-Project.git
 cd WALMART-Data-Engineering-End-To-End-Project
+```
 
-2. Set Up Virtual Environment
+### 2. Set up Python
 
-Bash
-python -m venv venv
-source venv/bin/activate   # On Windows use: venv\Scripts\activate
+```bash
+python -m venv .venv
+```
+
+Activate the environment using the command for your platform.
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies if the repository includes a requirements file.
+
+```bash
 pip install -r requirements.txt
+```
 
-3. Configure Environment Variables
-Create a .env file in the root directory and add your warehouse / cloud credentials:
+### 3. Configure the environment
 
-Code snippet
+Create a local `.env` file and supply the values required by your selected warehouse and storage setup.
 
+```dotenv
 DB_USER=your_username
 DB_PASSWORD=your_password
 DB_HOST=your_host
 DB_PORT=your_port
 DB_NAME=your_database
-AWS_ACCESS_KEY_ID=your_aws_key
+AWS_ACCESS_KEY_ID=your_access_key
 AWS_SECRET_ACCESS_KEY=your_secret_key
+```
 
-4. Run the Pipeline
-Step 1: Execute ingestion scripts to load raw data into your storage/warehouse layer.
+Keep credentials out of version control. Configure the appropriate dbt profile and adapter for your warehouse before running dbt.
 
-Step 2: Run transformations using dbt:
+### 4. Run the pipeline
 
-Bash
+Execute the ingestion scripts for your environment to land and load the raw datasets. Then run the dbt models and tests from the project directory.
+
+```bash
 cd dbt
 dbt run
 dbt test
+```
 
-📈 Key Insights & Business Use Cases
+## Business use cases
 
-Holiday Impact Analysis: Evaluating how holiday weeks drastically affect sales volume across different store types.
+- **Holiday impact** — Compare weekly sales across holiday and non-holiday periods by store type.
+- **Markdown analysis** — Explore relationships between promotional markdowns and sales.
+- **Economic context** — Examine sales alongside CPI and fuel prices.
 
-Markdown Efficiency: Assessing the correlation between promotional markdowns (Markdown 1-5) and spikes in weekly sales.
+These analyses identify patterns and associations. Establishing causal effects requires additional analysis.
 
-Macroeconomic Factors: Analyzing how external variables like CPI and fuel price shifts impact consumer spending behavior at retail locations.
+## Contributing
 
-🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
+Issues and pull requests are welcome. Share improvements to ingestion, model tests, documentation or analytical use cases through the repository.
+
+---
+
+<p align="center">Walmart-inspired retail analytics · Data engineering portfolio project</p>
